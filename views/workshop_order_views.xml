@@ -1,0 +1,20 @@
+<header>
+  <button name="action_start"
+          type="object"
+          string="Iniciar"
+          states="draft,cancel"/>
+
+  <button name="action_done"
+          type="object"
+          string="Finalizar"
+          states="in_progress"/>
+
+  <button name="action_cancel"
+          type="object"
+          string="Cancelar"
+          states="draft,in_progress"/>
+
+  <field name="state"
+         widget="statusbar"
+         statusbar_visible="draft,in_progress,done,cancel"/>
+</header>

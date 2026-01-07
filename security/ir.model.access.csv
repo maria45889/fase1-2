@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_hospital_historia_clinica,hospital.historia.clinica,model_hospital_historia_clinica,base.group_user,1,1,1,1
+access_hc_antecedente_familiar,hc.antecedente.familiar,model_hc_antecedente_familiar,base.group_user,1,1,1,1
+access_hc_motivo_consulta,hc.motivo.consulta,model_hc_motivo_consulta,base.group_user,1,1,1,1

@@ -1,0 +1,65 @@
+<odoo>
+
+    <report
+        id="action_antecedente_familiar_report"
+        model="res.partner"
+        string="Antecedentes Familiares"
+        report_type="qweb-pdf"
+        name="historia_clinica.report_antecedente_familiar"
+        file="historia_clinica.report_antecedente_familiar"
+        print_report_name="'Antecedentes_Familiares_%s' % (object.name)"
+    />
+
+    <template id="report_antecedente_familiar">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2>Antecedentes Familiares</h2>
+
+                        <p>
+                            <strong>Paciente:</strong>
+                            <span t-esc="doc.name"/>
+                        </p>
+
+                        <p>
+                            <strong>Cédula:</strong>
+                            <span t-esc="doc.cedula"/>
+                        </p>
+
+                        <t t-if="doc.antecedente_familiar_ids">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Parentesco</th>
+                                        <th>Condición</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.antecedente_familiar_ids" t-as="a">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="dict(a._fields['parentesco'].selection).get(a.parentesco)"/>
+                                            </td>
+                                            <td>
+                                                <t t-esc="a.condicion"/>
+                                            </td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+
+                        <t t-else="">
+                            <p>No se registran antecedentes familiares.</p>
+                        </t>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>

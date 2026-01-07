@@ -1,0 +1,100 @@
+<odoo>
+
+    <report
+        id="action_report_historia_clinica"
+        model="hospital.historia_clinica"
+        string="Historia Clínica"
+        report_type="qweb-pdf"
+        name="historia_clinica.report_historia_clinica"
+        file="historia_clinica.report_historia_clinica"
+        print_report_name="'Historia_Clinica_%s' % (object.partner_id.name)"
+    />
+
+    <template id="report_historia_clinica">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+
+                    <div class="page">
+
+                        <h2 style="text-align:center;">HISTORIA CLÍNICA – SERODU</h2>
+                        <hr/>
+
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <th>Paciente</th>
+                                <td><t t-esc="doc.partner_id.name"/></td>
+                                <th>Edad</th>
+                                <td><t t-esc="doc.edad"/></td>
+                            </tr>
+                            <tr>
+                                <th>Ocupación</th>
+                                <td><t t-esc="doc.ocupacion"/></td>
+                                <th>Fecha</th>
+                                <td><t t-esc="doc.fecha_apertura"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>Motivo de Consulta</h4>
+                        <p><t t-esc="doc.motivo_consulta"/></p>
+
+                        <h4>Antecedentes Personales</h4>
+                        <table class="table table-sm table-bordered">
+                            <tr>
+                                <td>Enfermedad últimos 3 años</td>
+                                <td><t t-esc="'✔' if doc.enfermedad_3_anos else '✖'"/></td>
+                                <td>Hospitalizado últimos 3 años</td>
+                                <td><t t-esc="'✔' if doc.hospitalizado_3_anos else '✖'"/></td>
+                            </tr>
+                            <tr>
+                                <td>Alergias</td>
+                                <td><t t-esc="'✔' if doc.alergias else '✖'"/></td>
+                                <td>Intervención quirúrgica</td>
+                                <td><t t-esc="'✔' if doc.intervencion_quirurgica else '✖'"/></td>
+                            </tr>
+                        </table>
+
+                        <h4>Antecedentes Familiares</h4>
+
+                        <t t-if="doc.antecedente_familiar_ids">
+                            <table class="table table-sm table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Parentesco</th>
+                                        <th>Condición</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="doc.antecedente_familiar_ids" t-as="a">
+                                        <tr>
+                                            <td>
+                                                <t t-esc="dict(a._fields['parentesco'].selection).get(a.parentesco)"/>
+                                            </td>
+                                            <td><t t-esc="a.condicion"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </t>
+                        <t t-else="">
+                            <p>No se registran antecedentes familiares.</p>
+                        </t>
+
+                        <h4>Diagnóstico y Plan de Tratamiento</h4>
+                        <div t-raw="doc.diagnostico_plan"/>
+
+                        <br/><br/>
+                        <table style="width:100%; text-align:center;">
+                            <tr>
+                                <td>_________________________<br/>Odontólogo</td>
+                                <td>_________________________<br/>Paciente</td>
+                            </tr>
+                        </table>
+
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+
+</odoo>
